@@ -44,6 +44,23 @@ ol{list-style:none;padding:0 0 0 24px;border-left:4px solid var(--b)}li{margin-b
 .work figcaption{padding:12px 14px;color:#c6ccea}.work figcaption b{display:block;color:var(--w);font-size:1.1rem}
 #zoom{margin:auto;padding:0;border:2px solid var(--r);background:#000;max-width:94vw}#zoom::backdrop{background:#000d}
 #zoom img{width:auto;max-width:90vw;max-height:80vh;object-fit:contain}#zoom button{width:100%;padding:12px;border:0;background:var(--r);color:#fff;font-weight:700;cursor:pointer}
+
+/* extra animations */
+h1 i{animation:drop .8s cubic-bezier(.2,1.6,.4,1) both,wave 2.6s ease-in-out infinite,neon 3.5s steps(1) infinite}
+@keyframes wave{0%,60%,100%{translate:0 0}30%{translate:0 -14px}}
+@keyframes neon{0%,100%{text-shadow:4px 0 var(--r),-4px 0 var(--b)}90%{text-shadow:-10px 3px var(--r),10px -3px var(--b)}93%{text-shadow:8px -2px var(--b),-8px 2px var(--r)}96%{text-shadow:4px 0 var(--r),-4px 0 var(--b)}}
+h1 i:hover{color:var(--r);scale:1.25;rotate:-10deg}
+.frame{animation:float 5s ease-in-out infinite}@keyframes float{50%{translate:0 -14px}}
+.frame:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,#0000 40%,#fff6 50%,#0000 60%) 200% 0/250% 100% no-repeat;animation:shine 4s ease-in-out infinite}
+@keyframes shine{60%,100%{background-position:-100% 0}}
+.frame:hover img,.gal img:hover{animation:glitch .4s steps(2) 2}
+@keyframes glitch{25%{filter:drop-shadow(8px 0 var(--r)) hue-rotate(40deg);translate:-6px 2px}50%{filter:drop-shadow(-8px 0 var(--b));translate:6px -2px}75%{filter:contrast(1.6);translate:-3px 0}}
+.rv{opacity:0}.rv.on{opacity:1;animation:fly .9s cubic-bezier(.2,1.4,.4,1) backwards}
+@keyframes fly{from{opacity:0;translate:var(--x,0) 80px;rotate:var(--t,0deg);scale:.6;filter:blur(8px)}}
+h2.rv.on{animation:slam .8s cubic-bezier(.2,1.5,.4,1) backwards}
+@keyframes slam{from{opacity:0;scale:2.5;filter:blur(12px);letter-spacing:.3em}}
+.spark{position:fixed;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:10}
+@media(prefers-reduced-motion:reduce){*:after{animation:none!important}}
 </style></head><body><div id="bar"></div>
 <nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
 <section class="hero"><div><h1 aria-label="Yash Sharma"><span>YASH</span><span>SHARMA</span></h1>
@@ -71,4 +88,15 @@ addEventListener('scroll',()=>bar.style.transform=`scaleX(${scrollY/(document.do
 const o=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.5});document.querySelectorAll('.sk,.gal img').forEach(x=>o.observe(x));
 tilt.onpointermove=e=>{const r=tilt.getBoundingClientRect();tilt.style.transform=`perspective(800px) rotateY(${((e.clientX-r.left)/r.width-.5)*14}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*14}deg)`};tilt.onpointerleave=()=>tilt.style.transform='';
 const z=document.getElementById('zoom');document.querySelectorAll('.work button').forEach(b=>b.onclick=()=>{const i=b.firstElementChild,v=z.firstElementChild;v.src=i.src;v.alt=i.alt;z.showModal()});z.onclick=e=>{if(e.target.tagName!=='IMG')z.close()};
-</script></body></html>
+</script>
+<script>
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');ro.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('h2,#work h3,.work figure,.s,.gal img,li,#about p,.end .btn').forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--x',(i%2?120:-120)+'px');el.style.setProperty('--t',(i%2?12:-12)+'deg');ro.observe(el)});
+let last=scrollY,boost=0;
+addEventListener('scroll',()=>{boost=Math.min(boost+Math.abs(scrollY-last)/15,8);last=scrollY},{passive:true});
+(function tick(){boost*=.93;document.querySelectorAll('.mq div').forEach(d=>d.getAnimations().forEach(a=>a.playbackRate=1+boost));requestAnimationFrame(tick)})();
+addEventListener('pointerdown',e=>{for(let i=0;i<14;i++){const d=document.createElement('span'),a=i/14*6.283;d.className='spark';d.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;background:var(${i%2?'--r':'--b'})`;document.body.append(d);d.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*90}px,${Math.sin(a)*90}px) scale(0)`,opacity:0}],{duration:700,easing:'ease-out'}).onfinish=()=>d.remove()}});
+}
+</script>
+</body></html>
