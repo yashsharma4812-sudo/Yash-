@@ -46,6 +46,7 @@ ol{list-style:none;padding:0 0 0 24px;border-left:4px solid var(--b)}li{margin-b
 <div class="mq" aria-hidden="true"><div></div></div><div class="mq u" aria-hidden="true"><div></div></div>
 <section id="about"><h2>About me</h2><p>I’m Yash Sharma, a video editor and graphic designer based in Ghaziabad. I like working where code meets creativity. By day I study computer science; after that I design posters in Canva, cut videos and use Claude to plan, write and build faster. I’m open to freelance work, college events and collaborations.</p></section>
 <section id="skills"><h2>What I do</h2><div class="sk">
+<div class="s"><b>Web developer</b><p>Responsive, animated websites and portfolio pages.</p></div>
 <div class="s"><b>Canva expert</b><p>Social posts, posters, presentations and brand kits.</p></div>
 <div class="s"><b>Graphic design</b><p>Thumbnails, banners and event creatives.</p></div>
 <div class="s"><b>Video editing</b><p>Reels and shorts with clean cuts, captions and sound.</p></div>
@@ -56,7 +57,7 @@ ol{list-style:none;padding:0 0 0 24px;border-left:4px solid var(--b)}li{margin-b
 <footer>© 2026 Yash Sharma</footer>
 <script>
 let n=0;document.querySelectorAll('h1 span').forEach(s=>s.innerHTML=[...s.textContent].map(c=>`<i style="animation-delay:${n++*.08}s">${c}</i>`).join(''));
-document.querySelectorAll('.mq div').forEach((d,i)=>d.textContent=(i?'CODE ✦ CREATE ✦ EDIT ✦ REPEAT ✦ ':'GRAPHIC DESIGN ✦ VIDEO EDITING ✦ CANVA ✦ CLAUDE ✦ ').repeat(6));
+document.querySelectorAll('.mq div').forEach((d,i)=>d.textContent=(i?'CODE ✦ CREATE ✦ EDIT ✦ REPEAT ✦ ':'GRAPHIC DESIGN ✦ VIDEO EDITING ✦ CANVA ✦ CLAUDE ✦ WEB DEVELOPMENT ✦ ').repeat(6));
 addEventListener('scroll',()=>bar.style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight)})`);
 const o=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.5});document.querySelectorAll('.sk,.gal img').forEach(x=>o.observe(x));
 tilt.onpointermove=e=>{const r=tilt.getBoundingClientRect();tilt.style.transform=`perspective(800px) rotateY(${((e.clientX-r.left)/r.width-.5)*14}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*14}deg)`};tilt.onpointerleave=()=>tilt.style.transform='';
