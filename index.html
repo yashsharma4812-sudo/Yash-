@@ -160,4 +160,56 @@ requestAnimationFrame(loop);
 frame.addEventListener('dblclick',()=>start=performance.now());
 })();
 </script>
+<style>
+#space{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.ring3d{height:300px;perspective:900px;display:grid;place-items:center;overflow:hidden;margin-top:24px}
+.ring{position:relative;width:170px;height:100px;transform-style:preserve-3d}
+html{overflow-x:clip}
+.ring div{backface-visibility:hidden;position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:8px;font:400 1.35rem/1.15 Anton,Impact,sans-serif;background:#0b0d16ee;border:2px solid var(--r);box-shadow:0 0 24px #ff1e3c66}
+.ring div:nth-child(even){border-color:var(--b);box-shadow:0 0 24px #1f5bff77}
+</style>
+<script>
+(()=>{
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+/* spinning skill ring */
+const about=document.getElementById('about'),wrap=document.createElement('div'),ring=document.createElement('div');
+wrap.className='ring3d';wrap.setAttribute('aria-hidden','true');ring.className='ring';wrap.append(ring);
+const names=['Video Editing','Graphic Design','Web Development','Canva','Claude','Antigravity AI','Reels','Posters'];
+names.forEach((n,i)=>{const d=document.createElement('div');d.textContent=n;d.style.transform=`rotateY(${i*45}deg) translateZ(230px)`;ring.append(d)});
+about&&about.before(wrap);
+/* 3D background: stars and wireframe cubes */
+const cv=document.createElement('canvas');cv.id='space';document.body.prepend(cv);const g=cv.getContext('2d');
+let W,H;const size=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};size();addEventListener('resize',size);
+const R=Math.random,stars=Array.from({length:150},()=>({x:R()*2-1,y:R()*2-1,z:R()}));
+const cubes=[[.1,.25,40,'#ff1e3c'],[.9,.55,60,'#1f5bff'],[.15,.85,30,'#1f5bff'],[.82,.12,26,'#ff1e3c']];
+const V=[];for(const x of[-1,1])for(const y of[-1,1])for(const z of[-1,1])V.push([x,y,z]);
+const E=[];V.forEach((a,i)=>V.forEach((b,j)=>{if(j>i&&a.filter((v,k)=>v!==b[k]).length===1)E.push([i,j])}));
+/* scroll flip-in and pointer tilt */
+const items=[...document.querySelectorAll('h2,.s,.work figure,.gal img,ol li,#about p,.ring3d')].filter(e=>!e.closest('#intro,dialog'));
+items.forEach((el,i)=>{el._side=i%2?1:-1;el._px=el._py=0;
+  el.addEventListener('pointermove',e=>{if(el.matches('h2,p,.ring3d'))return;const r=el.getBoundingClientRect();el._px=(e.clientX-r.left)/r.width-.5;el._py=(e.clientY-r.top)/r.height-.5});
+  el.addEventListener('pointerleave',()=>el._px=el._py=0)});
+const top=el=>{let y=0;for(;el;el=el.offsetParent)y+=el.offsetTop;return y};
+function loop(t){
+  const sy=scrollY;
+  g.clearRect(0,0,W,H);
+  for(const s of stars){const z=((s.z-t*.00004-sy*.0004)%1+1)%1+.05,px=W/2+s.x*W*.35/z,py=H/2+s.y*H*.35/z;
+    g.globalAlpha=Math.max(0,1-z)*.8;g.fillStyle='#f4f6ff';g.fillRect(px,py,2,2)}
+  g.globalAlpha=.45;g.lineWidth=1.5;
+  for(const [cx,cy,s,col] of cubes){const a=t*.0006+sy*.004+s,b=t*.0004+sy*.003,ox=cx*W,oy=((cy*H-sy*.15)%(H+200)+H+200)%(H+200)-100;
+    const P=V.map(([x,y,z])=>{const X=x*Math.cos(a)+z*Math.sin(a),Z=z*Math.cos(a)-x*Math.sin(a),Y=y*Math.cos(b)-Z*Math.sin(b),Z2=y*Math.sin(b)+Z*Math.cos(b),k=4/(4+Z2);return[ox+X*s*k,oy+Y*s*k]});
+    g.strokeStyle=col;g.beginPath();for(const[i,j]of E){g.moveTo(...P[i]);g.lineTo(...P[j])}g.stroke()}
+  g.globalAlpha=1;
+  ring.style.transform=`rotateX(-10deg) rotateY(${t*.02+sy*.25}deg)`;
+  for(const el of items){
+    const y=top(el)-sy;
+    if(y>H+100||y<-600)continue;
+    const k=Math.pow(Math.max(0,Math.min(1,(y-H*.6)/(H*.4))),1.5);
+    el.style.transform=`perspective(900px) translate3d(${el._side*k*60}px,0,${-k*220}px) rotateX(${k*55-el._py*18}deg) rotateY(${el._side*k*30+el._px*22}deg)`;
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+})();
+</script>
 </body></html>
