@@ -70,7 +70,54 @@ h2.rv.on{animation:slam .45s cubic-bezier(.2,1.5,.4,1) backwards}
 @keyframes introLine{from{transform:scaleX(0)}}
 @keyframes introOut{to{translate:0 -100%;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){#intro{display:none}}
-</style></head><body><div id="bar"></div><div id="intro" onclick="this.remove()"><p>Welcome To My Portfolio</p><span></span></div>
+</style><style id="desktop-layout">
+@media (min-width: 901px) {
+  body { font-size: clamp(17px, 1.25vw, 22px); }
+  section {
+    width: 100%;
+    max-width: 1800px;
+    padding: clamp(64px, 6vw, 120px) clamp(36px, 5vw, 100px);
+    margin-inline: auto;
+  }
+  nav {
+    max-width: 1800px;
+    margin-inline: auto;
+    padding: 24px clamp(36px, 5vw, 100px);
+    gap: clamp(24px, 3vw, 56px);
+  }
+  .hero {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+    gap: clamp(36px, 5vw, 100px);
+    min-height: min(760px, calc(100svh - 90px));
+    padding-top: 32px;
+    padding-bottom: 56px;
+  }
+  .hero > div { min-width: 0; }
+  .hero h1 { font-size: clamp(5rem, 11.5vw, 15rem); }
+  .hero p { max-width: 38ch; margin-top: 22px; line-height: 1.65; }
+  .hero .frame, .hero .stage { width: 100%; max-width: 650px; justify-self: end; }
+  .hero .frame img { max-height: 72vh; }
+  h2 { font-size: clamp(3.2rem, 5.5vw, 6rem); }
+  .sk { gap: 8px clamp(28px, 3vw, 60px); }
+  .work { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 26px; }
+  .work img { height: clamp(230px, 20vw, 400px); }
+  #portfolio-intro video { max-width: 1200px; }
+}
+</style>
+<style id="matching-video-size">
+#work .work:has(video) { display: block; width: 100%; max-width: 1200px; }
+#work .work:has(video) figure { width: 100%; border: 0; }
+#work .work video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-top: 20px;
+  background: #0b0d16;
+  border: 1px solid #222a44;
+  border-bottom: 5px solid var(--b);
+}
+</style>
+</head><body><div id="bar"></div><div id="intro" onclick="this.remove()"><p>Welcome To My Portfolio</p><span></span></div>
 <nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
 <section class="hero"><div><h1 aria-label="Yash Sharma"><span>YASH</span><span>SHARMA</span></h1>
 <p>Video editor, graphic designer and computer science student in Ghaziabad who turns rough ideas into visuals people stop to look at.</p>
